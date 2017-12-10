@@ -20,6 +20,7 @@ import android.content.IntentSender;
 import android.service.autofill.Dataset;
 import android.service.autofill.FillResponse;
 import android.service.autofill.SaveInfo;
+import android.support.annotation.DrawableRes;
 import android.util.Log;
 import android.view.autofill.AutofillId;
 import android.widget.RemoteViews;
@@ -37,21 +38,34 @@ import static com.example.android.autofillframework.CommonUtil.TAG;
  */
 public final class AutofillHelper {
 
+    private AutofillHelper() {
+        throw new UnsupportedOperationException("provide static methods only");
+    }
+
     /**
      * Wraps autofill data in a LoginCredential  Dataset object which can then be sent back to the
      * client View.
      */
     public static Dataset newDataset(Context context,
-            AutofillFieldMetadataCollection autofillFields, FilledAutofillFieldCollection filledAutofillFieldCollection, boolean datasetAuth) {
+            AutofillFieldMetadataCollection autofillFields,
+            FilledAutofillFieldCollection filledAutofillFieldCollection, boolean datasetAuth) {
         String datasetName = filledAutofillFieldCollection.getDatasetName();
         if (datasetName != null) {
-            Dataset.Builder datasetBuilder = new Dataset.Builder
-                    (newRemoteViews(context.getPackageName(), datasetName));
+            Dataset.Builder datasetBuilder;
             if (datasetAuth) {
-                IntentSender sender = AuthActivity.getAuthIntentSenderForDataset(context, datasetName);
+                datasetBuilder = new Dataset.Builder
+                        (newRemoteViews(context.getPackageName(), datasetName,
+                                R.drawable.ic_lock_black_24dp));
+                IntentSender sender =
+                        AuthActivity.getAuthIntentSenderForDataset(context, datasetName);
                 datasetBuilder.setAuthentication(sender);
+            } else {
+                datasetBuilder = new Dataset.Builder
+                        (newRemoteViews(context.getPackageName(), datasetName,
+                                R.drawable.ic_person_black_24dp));
             }
-            boolean setValueAtLeastOnce = filledAutofillFieldCollection.applyToFields(autofillFields, datasetBuilder);
+            boolean setValueAtLeastOnce =
+                    filledAutofillFieldCollection.applyToFields(autofillFields, datasetBuilder);
             if (setValueAtLeastOnce) {
                 return datasetBuilder.build();
             }
@@ -59,9 +73,12 @@ public final class AutofillHelper {
         return null;
     }
 
-    public static RemoteViews newRemoteViews(String packageName, String remoteViewsText) {
-        RemoteViews presentation = new RemoteViews(packageName, R.layout.multidataset_service_list_item);
-        presentation.setTextViewText(R.id.text1, remoteViewsText);
+    public static RemoteViews newRemoteViews(String packageName, String remoteViewsText,
+            @DrawableRes int drawableId) {
+        RemoteViews presentation =
+                new RemoteViews(packageName, R.layout.multidataset_service_list_item);
+        presentation.setTextViewText(R.id.text, remoteViewsText);
+        presentation.setImageViewResource(R.id.icon, drawableId);
         return presentation;
     }
 
@@ -76,9 +93,11 @@ public final class AutofillHelper {
         if (clientFormDataMap != null) {
             Set<String> datasetNames = clientFormDataMap.keySet();
             for (String datasetName : datasetNames) {
-                FilledAutofillFieldCollection filledAutofillFieldCollection = clientFormDataMap.get(datasetName);
+                FilledAutofillFieldCollection filledAutofillFieldCollection =
+                        clientFormDataMap.get(datasetName);
                 if (filledAutofillFieldCollection != null) {
-                    Dataset dataset = newDataset(context, autofillFields, filledAutofillFieldCollection, datasetAuth);
+                    Dataset dataset = newDataset(context, autofillFields,
+                            filledAutofillFieldCollection, datasetAuth);
                     if (dataset != null) {
                         responseBuilder.addDataset(dataset);
                     }
