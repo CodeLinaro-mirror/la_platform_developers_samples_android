@@ -23,12 +23,25 @@
     <package>com.example.android.wearable.watchface</package>
 
     <minSdk>18</minSdk>
-    <minSdkVersionWear>24</minSdkVersionWear>
-    <targetSdkVersion>25</targetSdkVersion>
-    <targetSdkVersionWear>25</targetSdkVersionWear>
+    <targetSdkVersion>28</targetSdkVersion>
 
-    <dependency>com.google.android.support:wearable:2.0.3</dependency>
-    <dependency_wearable>com.android.support:palette-v7:25.3.1</dependency_wearable>
+    <minSdkVersionWear>24</minSdkVersionWear>
+    <compileSdkVersionWear>28</compileSdkVersionWear>
+    <targetSdkVersionWear>28</targetSdkVersionWear>
+
+    <multiDexEnabled>true</multiDexEnabled>
+
+    <androidX>true</androidX>
+
+    <dependency>androidx.legacy:legacy-support-v4:1.0.0</dependency>
+    <dependency>androidx.legacy:legacy-support-v13:1.0.0</dependency>
+    <dependency>androidx.cardview:cardview:1.0.0</dependency>
+    <dependency>androidx.appcompat:appcompat:1.0.2</dependency>
+    <dependency>com.google.android.support:wearable:2.4.0</dependency>
+
+    <dependency_wearable>androidx.palette:palette:1.0.0</dependency_wearable>
+    <dependency_wearable>androidx.wear:wear:1.0.0</dependency_wearable>
+    <dependency_wearable>androidx.legacy:legacy-support-v13:1.0.0</dependency_wearable>
 
     <wearable>
         <has_handheld_app>true</has_handheld_app>
@@ -37,8 +50,8 @@
     <strings>
         <intro>
 <![CDATA[
-This sample demonstrates how to create watch faces for android wear and use complications with your
-Wear 2.0 watch faces.
+This sample demonstrates how to create watch faces for Wear and use complications
+with your Wear 2.0 watch faces.
 ]]>
         </intro>
     </strings>
@@ -47,7 +60,7 @@ Wear 2.0 watch faces.
     <template src="Wear"/>
 
     <metadata>
-        <status>PUBLISHED</status>
+        <status>DEPRECATED</status>
         <categories>Wearable</categories>
         <technologies>Android</technologies>
         <languages>Java</languages>
@@ -82,46 +95,18 @@ Wear 2.0 watch faces.
             Avoid simply rearranging the sample's title. What does this sample actually
             accomplish, and how does it do it? -->
         <description>
-            A simple sample that demonstrates watch faces and complications for Wear 2.0.
+            <![CDATA[
+Sample moved to [github.com/android/wear-os][1].
+
+[1]: https://github.com/android/wear-os
+]]>
         </description>
 
         <intro>
-<![CDATA[
-This sample demonstrates how to create watch faces for Android Wear.
+            <![CDATA[
+This repo and all Wear OS samples have been moved to [github.com/android/wear-os][1]. Please check out the code there. Thank you!
 
-The analog watch face covers best practices for Wear 2.0 including complications and a new
-configuration Activity for configuring both the watch face styles and the complications themselves.
-We recommend you reuse the configuration code and follow the UX patterns in your watch face's
-configuration activity. You can see a preview in the screenshots section of the README.
-
-The analog watch face has three main classes:
-
-- AnalogComplicationWatchFaceService.java (watchface folder) - Renders the watch face and active
-complications.
-
-- AnalogComplicationConfigActivity.java (config folder) - Allows user to adjust watch face settings
-(arm and background colors) and watch face complications.
-
-- AnalogComplicationConfigData.java (models folder) - Populates the configuration screen in the
-previous step by returning a list of items. Each item represents something you can customize on the
-watch face. Items include a preview of the watch face (where you can pick your complications),
-marker color, background color, unread notifications, and background image complication. You can
-extend this and add your own.
-
-
-We include several older watch faces to show best practices for Wear 1.0. If you are targeting
-older devices, you may want to review those watch faces (digital, opengl, and interactive).
-
-The digital watch face includes a watch-side and phone-side configuration example.
-
-This sample includes both a phone app and a wearable app.
-
-Because watch face apps do not have a default Activity in their project, you will need to set your
-Configurations to "Do not launch Activity" for both the Wear and Application modules. If you are
-unsure how to do this, please review the "Run Starter project" section in the
-[Google Watch Face Code Lab][1].
-
-[1]: https://codelabs.developers.google.com/codelabs/watchface/index.html
+[1]: https://github.com/android/wear-os
 ]]>
         </intro>
     </metadata>
